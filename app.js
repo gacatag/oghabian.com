@@ -140,7 +140,11 @@
         tool.tags.forEach(tag => tags.append(el("li", "", tag)));
         card.append(tags);
       }
-      card.append(actions([tool.linkLabel || "Open project", tool.url, "button button-primary"]));
+      const buttons = actions([tool.linkLabel || "Open project", tool.url, "button button-primary"]);
+      if (tool.publicationUrl) {
+        buttons.append(link("Read publication", tool.publicationUrl, "button button-secondary"));
+      }
+      card.append(buttons);
       $("#tool-list").append(card);
     });
     $("#github-section").append(actions(["View GitHub profile", S.links.github, "button button-secondary", "github"]));

@@ -38,6 +38,15 @@ window.SITE = {
       url: "http://psivis.it.helsinki.fi:3838/MyoSpliceAtlas-Presentation/",
       linkLabel: "Open MyoSpliceAtlas",
       tags: ["RNA splicing", "Transcriptomics", "R Shiny"]
+    },
+    {
+      name: "IntEREst",
+      category: "R/Bioconductor package",
+      description: "IntEREst (Intron-Exon Retention Estimator) enables the quantification of intron retention and exon–exon junction read levels in RNA-seq data. It supports comparisons of these levels within and across samples and allows the detection of previously unannotated intron retention events.",
+      url: "https://bioconductor.org/packages/release/bioc/html/IntEREst.html",
+      linkLabel: "View on Bioconductor",
+      publicationUrl: "https://pubmed.ncbi.nlm.nih.gov/29642843/",
+      tags: ["Alternative splicing", "Intron retention", "RNA-seq", "R/Bioconductor"]
     }
   ],
   labs: [
