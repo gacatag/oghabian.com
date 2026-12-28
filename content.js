@@ -35,7 +35,7 @@ window.SITE = {
       name: "MyoSpliceAtlas",
       category: "Interactive research application",
       description: "An interactive atlas for exploring alternative splicing across adult and fetal skeletal and cardiac muscle.",
-      url: "http://psivis.it.helsinki.fi:3838/MyoSpliceAtlas-Beta/",
+      url: "http://psivis.it.helsinki.fi:3838/MyoSpliceAtlas-Presentation/",
       linkLabel: "Open MyoSpliceAtlas",
       tags: ["RNA splicing", "Transcriptomics", "R Shiny"]
     }

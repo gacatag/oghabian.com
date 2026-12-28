@@ -38,4 +38,4 @@ Then visit http://localhost:8000.
 
 For GitHub Pages, copy the contents of this folder into your chosen repository (not the surrounding ZIP), configure Pages to publish from the appropriate branch/root, and follow GitHub Pages' custom domain settings to connect oghabian.com. For ordinary static web hosting, upload these files to the web root. No build command is needed. The website uses relative internal paths so it also works under a GitHub Pages project subdirectory.
 
-The Bluesky handle is assumed to be gacatag.bsky.social. Please check that it is your correct profile. The MyoSpliceAtlas link is the supplied beta address; check that it is externally accessible. No contact email or updated CV PDF has been assumed or included.
+The Bluesky handle is assumed to be gacatag.bsky.social. Please check that it is your correct profile. No contact email or updated CV PDF has been assumed or included.
