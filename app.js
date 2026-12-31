@@ -29,14 +29,14 @@
     node.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + (paths[name] || "") + '</svg>';
     return node.firstChild;
   }
-  function link(label, url, cls = "", iconName = "") {
+  function link(label, url, cls = "", iconName = "", openInNewTab = false) {
     const a = el("a", cls);
     a.href = url;
-    // External websites and PDF files open in a new tab; internal pages stay within this tab.
+    // Internal links stay in this tab unless a project opts into a new tab.
     const destination = new URL(url, window.location.href);
     const isExternal = /^https?:$/.test(destination.protocol) && destination.origin !== window.location.origin;
     const isPDF = /\.pdf$/i.test(destination.pathname);
-    if (isExternal || isPDF) {
+    if (openInNewTab || isExternal || isPDF) {
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.setAttribute("aria-label", label + " (opens in a new tab)");
@@ -150,7 +150,7 @@
         tool.tags.forEach(tag => tags.append(el("li", "", tag)));
         card.append(tags);
       }
-      const buttons = actions([tool.linkLabel || "Open project", tool.url, "button button-primary"]);
+      const buttons = actions([tool.linkLabel || "Open project", tool.url, "button button-primary", "", tool.openInNewTab]);
       if (tool.publicationUrl) {
         buttons.append(link("Read publication", tool.publicationUrl, "button button-secondary"));
       }

@@ -56,6 +56,7 @@ window.SITE = {
       description: "Compare daily Islamic prayer times in two cities. Keep one prayer at its local time and align the others using the intervals from a reference city. This is especially useful at high latitudes, where daylight hours vary widely across seasons.",
       url: "prayer_time_alignment/",
       linkLabel: "Open application",
+      openInNewTab: true,
       links: [
         ["Shiny source code", "https://github.com/gacatag/prayer_time_alignment"],
         ["adhan R package", "https://github.com/gacatag/adhan"]

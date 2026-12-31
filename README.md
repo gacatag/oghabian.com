@@ -24,7 +24,7 @@ Change the following field in content.js:
 cv: "cv.pdf"
 ```
 
-All CV buttons and menu links will then open the PDF directly in a new tab. External links (including the blog, publications, lab and social media websites) open in new tabs; internal pages stay in the current tab. Thereafter, simply replace cv.pdf whenever you update the document. Review the CV for private information before publishing it.
+All CV buttons and menu links will then open the PDF directly in a new tab. External links and the Prayer Time Alignment application open in new tabs. Other internal pages stay in the current tab. Thereafter, simply replace cv.pdf whenever you update the document. Review the CV for private information before publishing it.
 
 ## Preview
 
