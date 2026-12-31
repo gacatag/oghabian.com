@@ -8,7 +8,9 @@ A lightweight responsive personal website. No Node.js, npm, backend, or build st
 - **styles.css** — Change the colors, font, spacing and visual settings in the `:root` section. The remaining CSS handles the responsive layout.
 - **assets/portrait.jpg** — Replace with a new portrait, keeping the filename, or edit the portrait URL in content.js.
 - **index.html** — Home page.
-- **tools.html** — Software and project listings.
+- **tools.html** — Scientific software listings.
+- **side-projects.html** — Personal projects. Edit the entries in `content.js` under `sideProjects`.
+- **prayer_time_alignment/index.html** — Embeds the live Shiny app from Posit Connect Cloud. If its deployment address changes, update the iframe's `src` here. The public path stays the same.
 - **research.html** — Research interests and affiliations.
 - **cv.html** — Temporary CV landing page until you add the updated CV.
 - **app.js** — Shared navigation, page sections, links and rendering.

@@ -19,6 +19,7 @@
     book: '<path d="M12 7c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V5c-4-1-7 0-9 2v14"/>',
     flask: '<path d="M9 3h6M10 3v7l-6 9a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2l-6-9V3M7 15h10"/>',
     pen: '<path d="m13 5 6 6M4 20l5-1 11-11a2 2 0 0 0-4-4L5 15zM4 20h16"/>',
+    projects: '<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     github: '<path d="M9 19c-4 1-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.3-3.5 4.8 4.8 0 0 0-.1-3.5S17.5.7 15 3a13.4 13.4 0 0 0-7 0C5.5.7 4.3 1 4.3 1a4.8 4.8 0 0 0-.1 3.5A5 5 0 0 0 3 8c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-.9 2.6V21"/>'
@@ -69,6 +70,7 @@
   nav.setAttribute("aria-label", "Main navigation");
   [
     ["Home", "index.html", "home"], ["Tools & Software", "tools.html", "tools"],
+    ["Side Projects", "side-projects.html", "projects"],
     ["Publications", S.links.orcid, "publications"], ["Research", "research.html", "research"],
     ["CV", S.links.cv, "cv"], ["Blog", S.links.blog, "blog"]
   ].forEach(([label, url, key]) => {
@@ -114,10 +116,11 @@
       { title: "Tools & Software", icon: "code", desc: S.tileDescriptions.tools, links: [["Explore tools", "tools.html"]] },
       { title: "Publications", icon: "book", desc: S.tileDescriptions.publications, links: [["ORCID", S.links.orcid], ["PubMed", S.links.pubmed]] },
       { title: "Research", icon: "flask", desc: S.tileDescriptions.research, links: [["Research groups", "research.html"]] },
-      { title: "Blog", icon: "pen", desc: S.tileDescriptions.blog, links: [["Visit blog", S.links.blog]] }
+      { title: "Blog", icon: "pen", desc: S.tileDescriptions.blog, links: [["Visit blog", S.links.blog]] },
+      { title: "Side Projects", icon: "projects", desc: S.tileDescriptions.projects, links: [["Explore projects →", "side-projects.html"]] }
     ];
     cards.forEach(item => {
-      const card = el("article", "card"), iconBox = el("div", "card-icon");
+      const card = el("article", "card card-" + item.icon), iconBox = el("div", "card-icon");
       iconBox.append(icon(item.icon));
       card.append(iconBox, el("h3", "", item.title), el("p", "", item.desc));
       const links = el("div", "card-links");
@@ -131,9 +134,16 @@
     });
   }
 
-  if (page === "tools") {
-    S.tools.forEach(tool => {
+  if (page === "tools" || page === "projects") {
+    const entries = page === "tools" ? S.tools : S.sideProjects;
+    entries.forEach(tool => {
       const card = el("article", "project");
+      if (tool.illustration) {
+        const art = el("img", "project-art");
+        art.src = tool.illustration;
+        art.alt = "";
+        card.append(art);
+      }
       card.append(el("p", "meta", tool.category), el("h2", "", tool.name), el("p", "", tool.description));
       if (tool.tags && tool.tags.length) {
         const tags = el("ul", "tags");
@@ -144,10 +154,15 @@
       if (tool.publicationUrl) {
         buttons.append(link("Read publication", tool.publicationUrl, "button button-secondary"));
       }
+      for (const [label, url] of tool.links || []) {
+        buttons.append(link(label, url, "button button-secondary"));
+      }
       card.append(buttons);
       $("#tool-list").append(card);
     });
-    $("#github-section").append(actions(["View GitHub profile", S.links.github, "button button-secondary", "github"]));
+    if (page === "tools") {
+      $("#github-section").append(actions(["View GitHub profile", S.links.github, "button button-secondary", "github"]));
+    }
   }
 
   if (page === "research") {

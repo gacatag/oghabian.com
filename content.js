@@ -49,6 +49,30 @@ window.SITE = {
       tags: ["Alternative splicing", "Intron retention", "RNA-seq", "R/Bioconductor"]
     }
   ],
+  sideProjects: [
+    {
+      name: "Prayer Time Alignment",
+      category: "Interactive web application",
+      description: "Compare daily Islamic prayer times in two cities. Keep one prayer at its local time and align the others using the intervals from a reference city. This is especially useful at high latitudes, where daylight hours vary widely across seasons.",
+      url: "prayer_time_alignment/",
+      linkLabel: "Open application",
+      links: [
+        ["Shiny source code", "https://github.com/gacatag/prayer_time_alignment"],
+        ["adhan R package", "https://github.com/gacatag/adhan"]
+      ],
+      tags: ["R Shiny", "R", "Prayer times", "Geographic alignment"],
+      illustration: "assets/prayer-times.svg"
+    },
+    {
+      name: "oghabian.com",
+      category: "Personal website",
+      description: "I built this Nordic-inspired website to share my research, scientific software and personal projects. I used AI-assisted development to create a responsive site with HTML, CSS and JavaScript. GitHub Pages publishes updates automatically.",
+      url: "https://github.com/gacatag/oghabian.com",
+      linkLabel: "View source code",
+      tags: ["HTML", "CSS", "JavaScript", "AI-assisted development", "GitHub Pages"],
+      illustration: "assets/personal-site.svg"
+    }
+  ],
   labs: [
     {
       name: "Biogerontology and Translational Health Research",
@@ -77,7 +101,8 @@ window.SITE = {
     tools: "Explore bioinformatics tools, workflows and scientific applications.",
     publications: "Scientific publications and research outputs.",
     research: "Research interests and current laboratory affiliations.",
-    blog: "Explore my personal blog."
+    blog: "Explore my personal blog.",
+    projects: "Personal software, creative coding and experiments with emerging technologies."
   },
   footer: "Ali Oghabian"
 };
